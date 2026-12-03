@@ -1,0 +1,6 @@
+device_code,device_name,site,rack,uplink_port_serial
+DEV-B100,border-sw-100,北京亦庄机房,RACK-C01,SN-B100-UPL
+DEV-B200,agg-sw-200-renamed,上海浦东机房,RACK-D01,SN-B200-UPL
+DEV-B300,access-sw-300,广州南沙机房,RACK-E01,SN-B300-UPL
+DEV-B400,access-sw-400,广州南沙机房,RACK-E02,SN-SHARED-9
+DEV-B500,access-sw-500,深圳前海机房,RACK-F01,SN-B500-UPL

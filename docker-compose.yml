@@ -1,0 +1,40 @@
+name: device-port-import
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: dpi-postgres
+    environment:
+      POSTGRES_USER: importer
+      POSTGRES_PASSWORD: importer_pwd
+      POSTGRES_DB: device_port
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U importer -d device_port"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dpi-api
+    environment:
+      # 容器内通过服务名 db 访问 PostgreSQL
+      DATABASE_URL: postgresql://importer:importer_pwd@db:5432/device_port
+      LOG_LEVEL: info
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+    name: dpi_pgdata

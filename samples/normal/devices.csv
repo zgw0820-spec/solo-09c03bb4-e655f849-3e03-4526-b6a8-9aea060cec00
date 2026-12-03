@@ -1,0 +1,4 @@
+device_code,device_name,site,rack,uplink_port_serial
+DEV-A01,核心交换机-A01,北京亦庄机房,RACK-A01,SN-A01-UPL
+DEV-A02,接入交换机-A02,北京亦庄机房,RACK-A02,SN-A02-UPL
+DEV-A03,汇聚交换机-A03,上海浦东机房,RACK-B01,SN-A03-UPL
